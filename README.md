@@ -36,7 +36,7 @@ off again with nobody watching.
 |---|---|
 | `hen.bin` | ps4-hen `pre-release-main-182`, **already patched** (see below) |
 | `goldhen.bin` | GoldHEN, included with the author's permission |
-| `patchset-1200.bin` … `patchset-1400.bin` | the kernel patches GoldHEN expects to find, one set per firmware |
+| `patchset-1200.bin` … `patchset-1402.bin` | the kernel patches GoldHEN expects to find, one set per supported firmware |
 | `afterglow.js` | this work |
 | `jb.js`, `ps4_offsets.js` | the raw13g host, trimmed |
 | `core.js`, `mem.js`, `int64.js` | the in-process primitive, by way of that host |
@@ -51,8 +51,8 @@ Unpatched, **every app launch freezes the console** and the kernel stays broken
 until you reboot. The copy in this folder already carries the fix:
 
 ```sh
-md5sum hen.bin                  # 6417a84a72f9c7988f0e33b3ae190542  (patched)
-                                # 9aff7544eddef2f8202f72fc633d2be3  = upstream, do not use
+md5sum hen.bin                  # e7df7fb94e58a1b4a4a5e7dda4f190e1  (observed in this archive)
+                                # This checksum identifies the included file; it does NOT by itself prove that the 14.00 offset fix is present.
 ```
 
 If you bring your own build, change `kpayload/source/offsets/1400.c`,
@@ -124,4 +124,4 @@ Public License v3.0 or later; see `LICENSE`. The bundled code keeps its own
 terms: `jb.js`, `ps4_offsets.js` and the page scaffolding are raw13g's under
 the MIT license, reproduced in `LICENSE-raw13g`. `core.js`, `mem.js` and
 `int64.js` are a reworked fork of slopkit's primitive and carry no license of
-their own — where they come from is in `TECHNICAL.md`.
+their own — where they come from is in `TECHNICAL.md`. Note: this ZIP does not contain the referenced `LICENSE` or `LICENSE-raw13g` files; verify and include the correct upstream license texts before redistribution.
